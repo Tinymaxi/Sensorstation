@@ -7,3 +7,6 @@
 
 # Daily time sync at 5:00 AM
 0 5 * * * sudo /home/pi/Sensorstation/timesync.sh
+
+# Re-apply kiosk scroll-only lock if the Grafana page was reloaded
+* * * * * python3 /home/pi/Sensorstation/inject-touch-scroll.py --quiet >> /home/pi/Sensorstation/kiosk-lock.log 2>&1
